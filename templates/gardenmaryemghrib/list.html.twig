@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}GardenMaryemGhrib List!{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class="example-wrapper">
+    <h1>GardenMaryemGhrib List</h1>
+    <a href="{{ path('app_gardenmaryemghrib_create') }}">Add Garden</a>
+
+    {% set visited_count = 0 %}
+    {% for garden in gardens %}
+        <div>
+        <p><b>Name : </b> {{ garden.name }} </p>
+        <p><b>Location : </b> {{ garden.location }} </p>
+        <p><b>Status : </b> {{ garden.status ? 'Yes' : 'No' }} </p>
+        <p><b>Visit Date : </b> {{ garden.visitDate ? garden.visitDate|date('Y-m-d') : '' }} </p>
+        <a href="{{ path('app_gardenmaryemghrib_details', {id: garden.id}) }}">Details</a>
+        <a href="{{ path('app_gardenmaryemghrib_update',  {id: garden.id}) }}">Update</a>
+        <a href="{{ path('app_gardenmaryemghrib_delete',  {id: garden.id}) }}">Delete</a>
+
+        <hr>
+        </div>
+        {% if garden.status %}{% set visited_count = visited_count + 1 %}{% endif %}
+    {% endfor %}
+    <div>
+    <p><b>Number of Gardens : </b> {{ gardens | length }} </p>
+    <p><b>Visited (status=true) : </b> {{ visited_count }} </p>
+    </div>
+</div>
+{% endblock %}
